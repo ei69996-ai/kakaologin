@@ -31,6 +31,50 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 방법 1: Vercel CLI 사용 (권장)
+
+1. **Vercel CLI 설치**
+   ```bash
+   pnpm add -g vercel
+   ```
+
+2. **Vercel에 로그인**
+   ```bash
+   vercel login
+   ```
+   브라우저가 열리면 로그인하세요.
+
+3. **프로젝트 배포**
+   ```bash
+   vercel
+   ```
+   처음 배포 시 몇 가지 질문이 나옵니다:
+   - "Set up and deploy?" → **Y** 입력
+   - "Which scope?" → 본인의 계정 선택
+   - "Link to existing project?" → **N** 입력 (처음 배포)
+   - "What's your project's name?" → 원하는 이름 입력 또는 Enter
+   - "In which directory is your code located?" → **./** 입력
+
+4. **환경 변수 설정**
+   배포 후 Vercel 대시보드에서 환경 변수를 설정해야 합니다:
+   - https://vercel.com 접속
+   - 프로젝트 선택 → Settings → Environment Variables
+   - 다음 두 개 추가:
+     - `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` = (Clerk 대시보드에서 복사)
+     - `CLERK_SECRET_KEY` = (Clerk 대시보드에서 복사)
+   - 환경 변수 추가 후 "Redeploy" 클릭
+
+### 방법 2: GitHub 연동
+
+1. GitHub에 코드 업로드
+2. https://vercel.com 접속
+3. "Add New..." → "Project" 클릭
+4. GitHub 저장소 선택 후 배포
+
+### 배포 후 확인사항
+
+- ✅ Vercel Analytics가 자동으로 활성화됩니다
+- ✅ Clerk 인증이 정상 작동하는지 확인하세요
+- ✅ 환경 변수가 올바르게 설정되었는지 확인하세요
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
